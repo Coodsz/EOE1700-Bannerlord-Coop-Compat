@@ -167,6 +167,7 @@ namespace DedicatedServer.EOE1700CoopClient
             }
             catch (Exception e) { Log("cannon shot capture patch error: " + e.Message); }
             InstallSiegePatches();
+            SubModule.EnemyCannonCentre = side => _active?.MirrorCentre(side);
             Log("installed");
         }
 
@@ -564,6 +565,8 @@ namespace DedicatedServer.EOE1700CoopClient
                     FlushPendingFires();
                     _diagTimer -= dt;
                     if (_diagTimer <= 0f && _diagLines < 60) { _diagTimer = 5f; DiagnoseCannons(); }
+                    _crewTimer -= dt;
+                    if (_crewTimer <= 0f && _crewLines < 60) { _crewTimer = 5f; DiagnoseCrews(); }
                     _claimTimer -= dt;
                     if (_claimsDirty || _claimTimer <= 0f) { _claimsDirty = false; _claimTimer = 1f; PushClaims(); }
                 }
@@ -606,6 +609,69 @@ namespace DedicatedServer.EOE1700CoopClient
                     _diagLines++;
                 }
                 if (_diagLines >= 60) Log("diag: log limit reached");
+            }
+
+            // v1.13.38: centre of the other player's cannons on a side (used to face our guns while his troops are not on
+            // the field yet, see SubModule.FixFacing).
+            internal Vec2? MirrorCentre(BattleSideEnum side)
+            {
+                Vec2 sum = Vec2.Zero; int n = 0;
+                foreach (var mi in _mirrors.Values)
+                {
+                    var w = mi.W;
+                    if (w == null || w.IsDestroyed || w.Side != side) continue;
+                    var e = w.GameEntity; if (!e.IsValid) continue;
+                    sum += e.GlobalPosition.AsVec2; n++;
+                }
+                return n > 0 ? sum * (1f / n) : (Vec2?)null;
+            }
+
+            // v1.13.38 diagnostics: 08.12 player-vs-player battles: the own guns never asked for a target (no
+            // "cannon target" line in 3 battles; vs the AI there are dozens). Every 5 s in the battle phase, for each own
+            // gun: crew, state, moving, firing order, Co-op simulation, nearest enemy and how far it is off the gun's line.
+            private float _crewTimer = 5f;
+            private int _crewLines;
+            private static PropertyInfo _pIsMoving;
+            private void DiagnoseCrews()
+            {
+                if (Mission.Mode != MissionMode.Battle || _owned.Count == 0) return;
+                if (_pIsMoving == null && _ballistaType != null) _pIsMoving = _ballistaType.GetProperty("isMoving", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+                Team mine = Mission.PlayerTeam;
+                int enemies = 0;
+                foreach (Team t in Mission.Teams) if (t != null && mine != null && t.IsEnemyOf(mine)) enemies += t.ActiveAgents.Count;
+                foreach (var o in _owned.Values)
+                {
+                    var w = o.W;
+                    if (w == null || w.IsDestroyed) continue;
+                    Agent pilot = w.PilotAgent;
+                    Formation pf = pilot?.Formation;
+                    int users = 0; foreach (var sp in w.StandingPoints) if (sp != null && sp.HasUser) users++;
+                    MatrixFrame f = w.GameEntity.GetGlobalFrame();
+                    Vec2 facing = -f.rotation.f.AsVec2; facing.Normalize();
+                    Vec2 mz = w.GameEntity.GlobalPosition.AsVec2;
+                    Agent near = null; float nd = float.MaxValue;
+                    foreach (Agent a in Mission.Agents)
+                    {
+                        if (a == null || !a.IsActive() || !a.IsHuman || a.Team == null || mine == null || !a.Team.IsEnemyOf(w.PilotAgent?.Team ?? mine)) continue;
+                        float d = a.Position.AsVec2.Distance(mz);
+                        if (d < nd) { nd = d; near = a; }
+                    }
+                    string nearInfo = "none";
+                    if (near != null)
+                    {
+                        Vec2 to = near.Position.AsVec2 - mz; to.Normalize();
+                        float ang = (float)(Math.Acos(Math.Max(-1f, Math.Min(1f, Vec2.DotProduct(facing, to)))) * 180.0 / Math.PI);
+                        nearInfo = nd.ToString("F0") + " m, " + ang.ToString("F0") + " deg off the gun line";
+                    }
+                    object mv = null; try { mv = _pIsMoving?.GetValue(w, null); } catch { }
+                    bool sim = false; try { sim = SiegeMissionAuthorityGate.IsMachineSimulatedLocally(w.Id.Id); } catch { }
+                    Log("crew diag own #" + o.Seq + " crew=" + (pilot != null ? "yes" : "NO") + " users=" + users + "/" + w.StandingPoints.Count +
+                        " state=" + w.State + " moving=" + (mv ?? "?") + " ai=" + (w.Ai != null ? w.Ai.GetType().Name : "none") +
+                        " firing=" + (pf != null ? pf.FiringOrder.OrderType.ToString() : "?") + " formationDeployment=" + (pf != null ? pf.IsDeployment.ToString() : "?") +
+                        " simulatedHere=" + sim + " enemiesOnField=" + enemies + " nearestEnemy=" + nearInfo);
+                    _crewLines++;
+                }
+                if (_crewLines >= 60) Log("crew diag: log limit reached");
             }
 
             private void DrainDiscard()

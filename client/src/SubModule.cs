@@ -41,7 +41,7 @@ namespace DedicatedServer.EOE1700CoopClient
         protected override void OnSubModuleLoad()
         {
             base.OnSubModuleLoad();
-            Log("loaded (v1.13.37)");
+            Log("loaded (v1.13.38)");
             ReadSettings();
             try { ApplyMusicPatch(); }
             catch (Exception e) { Log("battle music patch error: " + e.Message); }
@@ -540,10 +540,71 @@ namespace DedicatedServer.EOE1700CoopClient
             if (place == null || _fAllyForm == null || _fEnemyForm == null || _fAllyMax == null || _fColors == null) { Log("cannons per lord: members not found, off"); return; }
             new HarmonyProxy("DedicatedServer.EOE1700CoopClient.perlord").Patch(place, prefix: typeof(SubModule).GetMethod(nameof(PlaceAllPrefix), BindingFlags.NonPublic | BindingFlags.Static));
             Log("cannons per lord patched (per lord max " + _perLordMax + ", per side max " + Math.Min(_sideMax, 12) + ")");
+            MethodInfo realloc = mb3.GetMethod("ReallocateBallistas", I);
+            if (realloc != null)
+            {
+                new HarmonyProxy("DedicatedServer.EOE1700CoopClient.facing").Patch(realloc, prefix: typeof(SubModule).GetMethod(nameof(ReallocPrefix), BindingFlags.NonPublic | BindingFlags.Static));
+                Log("cannon facing patched (PlaceAllBallistas + ReallocateBallistas face the other player's side when his troops are not on the field yet)");
+            }
+            else Log("ReallocateBallistas not found: deployment facing fix only at placement");
         }
 
-        private static void PlaceAllPrefix(object __instance, bool allyside, ref int explicitspawncount)
+        // ---------- cannon facing in player-vs-player battles (v1.13.38) ----------
+        // The mod (config FaceEnemyDirection=true) turns the guns towards PlayerEnemyTeam.GetAveragePosition(), and
+        // Team.GetAveragePosition() returns Vec2.Invalid when the team has no active agents. In a Co-op battle against
+        // the other player his troops only appear on this PC after HIS deployment is committed (08.12 log: guns placed at
+        // 05:10:22 / 05:16:47 / 05:21:57 while the enemy team had 0 agents; his 500 arrived at 05:10:46 / 05:17:25 /
+        // 05:22:35), so the guns were turned by an invalid point and, with a 90 degree traverse, could not swing round
+        // to him (05:16 battle: guns at (690,682), enemy at (1035,1020): 45 degrees off the gun line).
+        // Fix: only while that team has no active agents, use the centre of his cannons (they come as mirrors before his
+        // troops) or, without cannons, the scene's spawn path of his side. With enemy troops on the field nothing changes.
+        public static Func<BattleSideEnum, Vec2?> EnemyCannonCentre;      // set by CannonSync
+        private static int _faceLogs;
+        private static void FixFacing(Vec2 pos, ref Vec2 direction, bool allyside, string what)
         {
+            try
+            {
+                Mission m = Mission.Current;
+                if (m == null || m.PlayerTeam == null) return;
+                Team enemy = allyside ? m.PlayerEnemyTeam : m.PlayerTeam;
+                if (enemy != null && enemy.ActiveAgents.Count > 0) return;
+                BattleSideEnum enemySide = allyside ? m.PlayerTeam.Side.GetOppositeSide() : m.PlayerTeam.Side;
+                Vec2? c = null; string src = null; string spawnInfo = "none";
+                try { c = EnemyCannonCentre?.Invoke(enemySide); if (c.HasValue) src = "the other player's cannons"; } catch { }
+                try
+                {
+                    TaleWorlds.Engine.WorldFrame wf = m.GetSpawnPathFrame(enemySide);
+                    if (wf.IsValid)
+                    {
+                        Vec2 sp = wf.Origin.AsVec2; spawnInfo = "(" + sp.x.ToString("F0") + ", " + sp.y.ToString("F0") + ")";
+                        if (!c.HasValue) { c = sp; src = "the spawn path of side " + enemySide; }
+                    }
+                }
+                catch { }
+                if (!c.HasValue)
+                {
+                    if (_faceLogs++ < 20) Log("cannon facing (" + what + "): enemy side " + enemySide + " has no troops, no cannons and no spawn path here: mod direction kept");
+                    return;
+                }
+                Vec2 d = c.Value - pos;
+                if (d.Length < 10f) return;
+                Vec2 old = direction;
+                direction = d.Normalized();
+                if (_faceLogs++ < 20)
+                    Log("cannon facing (" + what + "): enemy side " + enemySide + " has no troops on the field yet -> facing " + src + " at (" + c.Value.x.ToString("F0") + ", " + c.Value.y.ToString("F0") + "), " +
+                        d.Length.ToString("F0") + " m from (" + pos.x.ToString("F0") + ", " + pos.y.ToString("F0") + "); mod direction was (" + old.x.ToString("F2") + ", " + old.y.ToString("F2") + "); spawn path " + spawnInfo);
+            }
+            catch (Exception e) { if (_faceLogs++ < 20) Log("cannon facing error (mod direction kept): " + e.Message); }
+        }
+
+        private static void ReallocPrefix(Vec2 BallistaFormationGroundPos, ref Vec2 direction)
+        {
+            FixFacing(BallistaFormationGroundPos, ref direction, true, "moved in deployment");
+        }
+
+        private static void PlaceAllPrefix(object __instance, Vec2 BallistaFormationGroundPos, ref Vec2 direction, bool allyside, ref int explicitspawncount)
+        {
+            FixFacing(BallistaFormationGroundPos, ref direction, allyside, allyside ? "own guns placed" : "enemy guns placed");
             try
             {
                 if (!_perLord) return;
@@ -592,7 +653,8 @@ namespace DedicatedServer.EOE1700CoopClient
                 Vec2 mz = w.ProjectileEntityCurrentGlobalPosition.AsVec2;
                 float d = agent.Position.AsVec2.Distance(mz);
                 string why = null;
-                if (_vacuumAim && _pShootingSpeed != null)
+                if (OutsideTraverse(w, agent.Position, out float offT)) why = "target " + offT.ToString("F0") + " deg off the gun, outside its traverse";
+                if (why == null && _vacuumAim && _pShootingSpeed != null)
                 {
                     float reach = MaxReach((float)_pShootingSpeed.GetValue(w, null)) * 0.97f;
                     if (reach > 30f && d > reach) why = "target " + d.ToString("F0") + " m is beyond the reach " + reach.ToString("F0") + " m";
@@ -611,6 +673,28 @@ namespace DedicatedServer.EOE1700CoopClient
                 if (_retargetLogs++ < 20) Log("cannon drops its target: " + why);
             }
             catch (Exception e) { if (_retargetLogs++ < 20) Log("cannon retarget error: " + e.Message); }
+        }
+
+        // v1.13.38: 08.12 05:17-05:20 log (the other player's PC): 18 balls aimed 471-480 m away landed 460-465 m short
+        // and 480-497 m sideways: the target stood outside the gun's traverse. RangedSiegeWeapon.GiveExactInput clamps the
+        // aim to DirectionRestriction and CheckIsTargetReached then reports "reached" at the clamp, so the gun fired
+        // along its traverse limit into empty ground. Targets outside the traverse are now skipped, dropped and never fired at.
+        private static MethodInfo _mLocalDir;
+        private static int _arcLogs;
+        internal static bool OutsideTraverse(RangedSiegeWeapon w, Vec3 target, out float offDeg)
+        {
+            offDeg = 0f;
+            try
+            {
+                if (_mLocalDir == null) _mLocalDir = typeof(RangedSiegeWeapon).GetMethod("CalculateLocalDirectionAndLocalAngleToShootTarget", BindingFlags.Instance | BindingFlags.NonPublic);
+                if (_mLocalDir == null || w == null) return false;
+                object[] args = { target, 0f, 0f };
+                _mLocalDir.Invoke(w, args);
+                float d = (float)args[1];
+                offDeg = Math.Abs(d) * 180f / (float)Math.PI;
+                return w.DirectionRestriction / 2f - Math.Abs(d) < 0f;     // same test as RangedSiegeWeapon.CanShootAtPoint
+            }
+            catch { return false; }
         }
 
         private static bool GetTargetPrefix(object __instance, ref Agent __result)
@@ -636,7 +720,7 @@ namespace DedicatedServer.EOE1700CoopClient
                     foreach (Agent a in close)
                         if (a != null && a.IsActive() && a.IsHuman && a.Team != null && a.Team.IsEnemyOf(team) && a.Position.AsVec2.Distance(mz) >= 3f) { range = Math.Min(range, 150f); break; }
                 }
-                Formation best = null; float bestScore = 0f; float bestScoreDensity = 0f; Agent bestAgent = null; int bestCount = 0; int unreachable = 0; int tooClose = 0, friendBlocked = 0, arcBlocked = 0;
+                Formation best = null; float bestScore = 0f; float bestScoreDensity = 0f; Agent bestAgent = null; int bestCount = 0; int unreachable = 0; int tooClose = 0, friendBlocked = 0, arcBlocked = 0, outsideTraverse = 0;
                 var inRange = new List<Agent>();
                 foreach (Team t in m.Teams)
                 {
@@ -671,6 +755,7 @@ namespace DedicatedServer.EOE1700CoopClient
                         // elevation limit, TopReleaseAngleRestriction = 0.7 rad for ballista3_a)
                         float ra = w.GetTargetReleaseAngle(centre.Position);
                         if (float.IsNaN(ra) || ra > w.TopReleaseAngleRestriction || ra < w.BottomReleaseAngleRestriction) { unreachable++; continue; }
+                        if (OutsideTraverse(w, centre.Position, out _)) { outsideTraverse++; continue; }
                         int friends = m.GetNearbyAllyAgentsCount(centre.Position.AsVec2, 10f, team);
                         int enemiesNear = 0; foreach (Agent a in inRange) if (a.Position.AsVec2.DistanceSquared(centre.Position.AsVec2) < 100f) enemiesNear++;
                         if (friends > 0 && friends * 3 > enemiesNear) { friendBlocked++; continue; }   // too many of our own men there
@@ -695,6 +780,7 @@ namespace DedicatedServer.EOE1700CoopClient
                         if (a == null || !a.IsActive() || !a.IsHuman || a.Team == null || !a.Team.IsEnemyOf(team)) continue;
                         float d = a.Position.AsVec2.Distance(mz);
                         if (d < 3f || d > range) continue;
+                        if (OutsideTraverse(w, a.Position, out _)) { outsideTraverse++; continue; }
                         list.Add(new KeyValuePair<Agent, float>(a, d));
                     }
                     list.Sort((x, y) => x.Value.CompareTo(y.Value));
@@ -706,7 +792,7 @@ namespace DedicatedServer.EOE1700CoopClient
                         near = kv.Key; nd = kv.Value; break;
                     }
                     if (near == null && blockedN > 0) arcBlocked += blockedN;
-                    if (_targetLogCount++ < 40) Log("cannon target: no group (out of reach=" + unreachable + ", friends there=" + friendBlocked + ", behind trees/hill=" + arcBlocked +
+                    if (_targetLogCount++ < 40) Log("cannon target: no group (out of reach=" + unreachable + ", outside the traverse=" + outsideTraverse + ", friends there=" + friendBlocked + ", behind trees/hill=" + arcBlocked +
                         ", enemies under 15 m=" + tooClose + ") -> " + (near != null ? "nearest enemy " + nd.ToString("F0") + " m" : "no target in reach (" + range.ToString("F0") + " m), waiting"));
                     __result = near;
                     return false;
@@ -1296,6 +1382,12 @@ namespace DedicatedServer.EOE1700CoopClient
         private static void HoldFirePostfix(object __instance, ref bool __result)
         {
             if (!__result) return;
+            if (__instance is RangedSiegeWeapon rw0 && _lastAim.TryGetValue(rw0, out Vec3 aim0) && OutsideTraverse(rw0, aim0, out float off0))
+            {
+                __result = false;
+                if (_arcLogs++ < 15) Log("cannon holds fire: target " + off0.ToString("F0") + " deg off the gun, outside its traverse (would fire into empty ground)");
+                return;
+            }
             if (_minShotInterval > 0f && Mission.Current != null && _lastShotAt.TryGetValue(__instance, out float lastShot))
             {
                 Agent pl = (__instance as UsableMachine)?.PilotAgent;

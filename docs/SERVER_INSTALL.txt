@@ -1,7 +1,7 @@
 EOE1700 + Bannerlord Co-op DEDICATED SERVER INSTALLATION (for the person hosting the server)
 ===========================================================================================
 Package version: DedicatedServer.EOE1700Compat v0.5.6   (07.12.2026)
-For players: INSTALL.txt in the FRIEND (player) package (client v1.13.37)
+For players: INSTALL.txt in the FRIEND (player) package (client v1.13.38)
 
 Shortcuts:  CO-OP = C:\Program Files (x86)\Steam\steamapps\workshop\content\261550\3770450698
             SM    = CO-OP\DedicatedServer\engine\Modules

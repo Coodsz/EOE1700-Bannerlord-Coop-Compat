@@ -1,12 +1,12 @@
 EOE1700 + Bannerlord Co-op - PLAYER (CLIENT) INSTALLATION
 =========================================================
-Package version: client v1.13.37  |  sound v1.4.7  |  Turkish patch v2.0.0   (07.12.2026)
+Package version: client v1.13.38  |  sound v1.4.7  |  Turkish patch v2.0.0   (08.12.2026)
 Server package: SERVER_INSTALL.txt (EOE1700Compat v0.5.6)
 
 REQUIREMENTS - must be EXACTLY THE SAME for both players and the server
  - Bannerlord 1.4.8
  - Steam Workshop: Harmony v2.4.2.248, Bannerlord Co-op v0.1.7, Empires of Europe 1700 v1.4.7.1
- - The SAME version of this package (both players on v1.13.37). With different versions the cannons behave differently on the two screens.
+ - The SAME version of this package (both players on v1.13.38). With different versions the cannons behave differently on the two screens.
  - ModuleData\ayarlar.txt must be identical for both players (cannon damage/aiming values come from this file).
 
 0) BEFORE UNZIPPING - UNBLOCK THE FILE (very important)
@@ -22,7 +22,7 @@ REQUIREMENTS - must be EXACTLY THE SAME for both players and the server
    - DedicatedServer.1700SoundOverhaul   (sound mod, Co-op compatible)
    - DedicatedServer.EoE1700TR           (optional, TURKISH translation of the game texts; English players skip it.
                                           Do NOT tick the old "EoE1700TR" module)
-   CHECK: Modules\DedicatedServer.EOE1700CoopClient\SubModule.xml must say  v1.13.37 .
+   CHECK: Modules\DedicatedServer.EOE1700CoopClient\SubModule.xml must say  v1.13.38 .
    ALWAYS replace ayarlar.txt with the one from this package (older files have different cannon values; both players must match).
 
 2) Copy coop_minor_factions.xml from "2_into_Coop_ModuleData_folder"
@@ -65,7 +65,7 @@ LANGUAGE NOTES (English package)
    * one on-screen line at the start of a battle: "Savas haritasi: <name> (agac/engel olcumu %N)"
      = "Battle map: <name> (tree/obstacle measurement N%)".
 
-CANNONS (v1.13.37) - all values are in ModuleData\ayarlar.txt and must match for both players
+CANNONS (v1.13.38) - all values are in ModuleData\ayarlar.txt and must match for both players
  - In field battles and sieges both players see the cannons in the same place and number; shots travel to the other screen.
    Extra damage is applied only on the PC that actually fired the cannon; it is never counted twice.
  - Range is about 600 m. Aiming uses the ball flight measured from 101 shots in 3 battles (balls should land within a few metres of the target).
@@ -75,6 +75,9 @@ CANNONS (v1.13.37) - all values are in ModuleData\ayarlar.txt and must match for
  - If the enemy is closer than ~100 m the cannon fires canister: 41 small balls fly instead of the big ball (visual); damage uses a cone.
  - A cannon waits at least 12 s between shots. It holds fire while one of our own soldiers stands in front of the muzzle.
  - Cannons turn 45 degrees left and right of their front (cannons placed side by side cannot hit each other).
+   They never pick or fire at a target outside that arc (before v1.13.38 they fired along the limit into empty ground).
+ - Player vs player: when the other player's troops are not on the field yet, cannons are set up facing his cannons
+   (or his spawn point), not a random direction.
  - Ottoman gunners (artillery_ottoman_*) are the best: less scatter, every 3rd shot exact, 30% more damage, 40% faster reload.
  - Every lord in the army sets up cannons based on his own gunners (gunners/4, at most 4 per lord, at most 12 per side).
    Allied and enemy AI armies also set up cannons automatically at the start of battle.

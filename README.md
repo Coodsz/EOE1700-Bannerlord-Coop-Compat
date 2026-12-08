@@ -7,7 +7,7 @@ Tested with: Bannerlord 1.4.8, Harmony v2.4.2.248, Bannerlord Co-op v0.1.7, Empi
 
 | Part | Folder | Runs on | Version |
 | --- | --- | --- | --- |
-| Client module `DedicatedServer.EOE1700CoopClient` | `client/` | every player's game | v1.13.37 |
+| Client module `DedicatedServer.EOE1700CoopClient` | `client/` | every player's game | v1.13.38 |
 | Server module `DedicatedServer.EOE1700Compat` | `server/` | Co-op dedicated server | v0.5.6 |
 | Co-op data fix `coop_minor_factions.xml` | `coop/` | players + server | - |
 
@@ -38,6 +38,10 @@ Tested with: Bannerlord 1.4.8, Harmony v2.4.2.248, Bannerlord Co-op v0.1.7, Empi
 - **Canister** under ~100 m: cone damage plus a visual of 41 pellets with smoke trails replacing the ball.
 - Minimum 12 s between shots, holds fire while friendlies stand in front of the muzzle, traverse limited to 90 degrees
   so neighbouring guns cannot hit each other.
+  Targets outside the traverse are never picked or fired at (the engine clamps the aim to the traverse limit and
+  would otherwise fire along it into empty ground).
+- Player vs player: the other player's troops only appear after his deployment is committed, so the mod's
+  "face the enemy" placement had no enemy to face; guns now face his cannons (or his side's spawn path) until then.
 - **Cannons per lord:** every lord in an army deploys guns from his own gunners (gunners/4, max 4 per lord,
   max 12 per side); AI armies deploy automatically.
 - Ottoman gunners (`artillery_ottoman_*`) are the best gunners (less scatter, every 3rd shot exact, +30% damage,
@@ -54,7 +58,7 @@ The setting names are Turkish, every line has an English comment. Both players m
 | Path | Contents |
 | --- | --- |
 | `client/src`, `client/*.csproj` | client module source |
-| `client/Module/DedicatedServer.EOE1700CoopClient` | ready-to-copy client module (built DLLs v1.13.37 included) |
+| `client/Module/DedicatedServer.EOE1700CoopClient` | ready-to-copy client module (built DLLs v1.13.38 included) |
 | `server/src`, `server/*.csproj` | server module source |
 | `server/Module/DedicatedServer.EOE1700Compat` | ready-to-copy server module (built DLL v0.5.6 and the server-only `SceneObj/Main_map` included) |
 | `server/Europe1700` | the server copy's changed Europe1700 files: `SubModule.xml`, `ModuleData/project.mbproj`, `ModuleData/items/items_guns.xml`, `bin/Win64_Shipping_Server/` |
