@@ -1,0 +1,378 @@
+<Module>
+  <Name value="Empires of Europe 1700"/>
+  <Id value="Europe1700"/>
+  <Version value="v1.4.7.1"/>
+  <ModuleCategory value="Singleplayer"/>
+  <Official value="false" />
+  <DependedModules>
+
+  </DependedModules>
+  <ModulesToLoadAfterThis>
+  </ModulesToLoadAfterThis>
+  <IncompatibleModules>
+  </IncompatibleModules>
+  
+<SubModules>
+
+    <SubModule>
+      <Name value="EOE.CustomBattlePatch"/>
+      <DLLName value="EOE.CustomBattlePatch.dll"/>
+      <SubModuleClassType value="EOE.CustomBattlePatch.EoeCustomBattleSubModule"/>
+      <Tags>
+        <Tag key="DedicatedServerType" value="none" />
+        <Tag key="IsNoRenderModeElement" value="false" />
+      </Tags>
+    </SubModule>
+
+	<SubModule>
+		<Name value="RF_BattleAI" />
+		<DLLName value="RF_BattleAI.dll" />
+		<SubModuleClassType value="RF_BattleAI.SubModule" />
+			<Tags />
+    </SubModule>
+
+		<SubModule>
+			<Name value="XMLMeleePatch"/>
+			<DLLName value="XMLMeleePatch.dll"/>
+			<SubModuleClassType value="XMLMeleePatch.XMLMeleeSubModule"/>
+			<Tags>
+				<Tag key="DedicatedServerType" value="none" />
+				<Tag key="IsNoRenderModeElement" value="false" />
+			</Tags>
+		</SubModule>
+
+    <SubModule>
+      <Name value="BattleArtilleryReworked" />
+      <DLLName value="BattleArtilleryReworked.dll" />
+      <SubModuleClassType value="BattleArtilleryReworked.SubModule" />
+      <Tags>
+        <Tag key="DedicatedServerType" value="none" />
+      </Tags>
+    </SubModule>
+
+    <SubModule>
+      <Name value="Europe1700" />
+      <DLLName value="Europe1700.dll" />
+      <SubModuleClassType value="Europe1700.SubModule" />
+      <Tags />
+    </SubModule>
+
+	<SubModule>
+		<Name value="EOEPatches" />
+		<DLLName value="Bannerlord.EOEPatches.dll" />
+		<SubModuleClassType value="Bannerlord.EOEPatches.SubModule" />
+		<Tags />
+	</SubModule>
+	
+    <SubModule>
+      <Name value="BannerColorPersistence"/>
+      <DLLName value="BannerColorPersistence.dll"/>
+      <SubModuleClassType value="BannerColorPersistence.PersistColorSubModule"/>
+      <Tags>
+        <Tag key="DedicatedServerType" value="none" />
+        <Tag key="IsNoRenderModeElement" value="false" />
+      </Tags>
+    </SubModule>	
+
+        <SubModule>
+            <Name value="ClansResourceAdder"/>
+            <DLLName value="ClansResourceAdder.dll"/>
+            <SubModuleClassType value="ClansResourceAdder.MySubModule"/>
+            <Tags>
+                
+                <Tag key="IsNoRenderModeElement" value="false" />
+            </Tags>
+        </SubModule>	
+
+	<SubModule>
+		<Name value="Customizable Clan Tier"/>
+		<DLLName value="CustomizableClanTier.dll"/>
+		<SubModuleClassType value="CustomizableClanTier.SubModule"/>
+		<Tags>
+			
+			<Tag key="IsNoRenderModeElement" value="false" />
+		</Tags>
+	</SubModule>
+	
+</SubModules>
+
+	<DependentExternalModuleDLLS>
+		<DependentDLL Module="Multiplayer" DLL="TaleWorlds.MountAndBlade.Multiplayer.dll" />
+	</DependentExternalModuleDLLS>
+  
+  <Xmls>
+  
+		<XmlNode>                
+			<XmlName id="NPCCharacters" path="custombattlecharacters" />
+			<IncludedGameTypes>
+				<GameType value="CustomGame" />
+				<GameType value="EditorGame" />
+			</IncludedGameTypes>
+		</XmlNode> 
+		
+		<XmlNode>                
+			<XmlName id="CustomBattleScenes" path="custom_battle_scenes" />
+		</XmlNode>   
+  
+		<XmlNode>                
+			<XmlName id="SiegeEngines" path="siegeengines"/>
+		</XmlNode>  
+
+		<XmlNode>                
+			<XmlName id="Monsters" path="monsters"/>
+		</XmlNode>	
+
+		
+  
+ <!--Workshops--> 
+  
+	<XmlNode>  
+		<XmlName id="WorkshopTypes" path="spworkshops"/>
+			<IncludedGameTypes>
+				<GameType value = "Campaign"/>
+				<GameType value = "CustomGame"/>
+				<GameType value = "EditorGame"/>
+			</IncludedGameTypes>
+	</XmlNode>  
+	
+		<XmlNode>                
+			<XmlName id="Concepts" path="concept_strings" />
+			<IncludedGameTypes>
+				<GameType value="Campaign" />
+				<GameType value="CampaignStoryMode" />
+			</IncludedGameTypes>
+		</XmlNode> 			
+ 
+		<XmlNode>                
+			<XmlName id="SiegeEngines" path="siegeengines"/>
+		</XmlNode>   
+  
+    <XmlNode>
+      <XmlName id="Settlements" path="settlements"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>  
+	
+    <XmlNode>
+      <XmlName id="Heroes" path="heroes"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>
+
+    <XmlNode>
+      <XmlName id="Factions" path="spclans"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>
+			
+    <XmlNode>
+      <XmlName id="Kingdoms" path="spkingdoms"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>
+	
+    <XmlNode>
+      <XmlName id="SPCultures" path="spcultures"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>	
+	
+<!--strings-->	
+	
+	<XmlNode>
+      <XmlName id="GameText" path="module_strings"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+		<GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>
+	
+		<XmlNode>
+      <XmlName id="GameText" path="comment_strings"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+		<GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>
+	
+	<XmlNode>
+      <XmlName id="GameText" path="world_lore_strings"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+		<GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>
+	
+	<XmlNode>
+      <XmlName id="GameText" path="wanderer_strings"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+		<GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>
+
+<!--NPCCharacters-->
+
+	<XmlNode>
+	<XmlName id="NPCCharacters" path="spgenericcharacters"/>
+			<IncludedGameTypes>
+				<GameType value = "Campaign"/>
+
+				<GameType value = "CustomGame"/>
+			</IncludedGameTypes>
+	</XmlNode> 
+	
+	<XmlNode>
+	<XmlName id="NPCCharacters" path="bandits"/>
+			<IncludedGameTypes>
+				<GameType value = "Campaign"/>
+				<GameType value = "CustomGame"/>
+			</IncludedGameTypes>
+	</XmlNode>  
+
+	<XmlNode>                
+		<XmlName id="NPCCharacters" path="education_character_templates"/>
+		<IncludedGameTypes>
+			<GameType value = "Campaign"/>
+			<GameType value = "CustomGame"/>
+		</IncludedGameTypes>
+	</XmlNode>	
+
+	<XmlNode>                
+      <XmlName id="NPCCharacters" path="spspecialcharacters"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>	
+	
+	<XmlNode>
+      <XmlName id="NPCCharacters" path="spnpccharactertemplates"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+	</XmlNode>
+
+	<XmlNode>                
+      <XmlName id="NPCCharacters" path="lords_main"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode> 
+	
+	<XmlNode>                
+      <XmlName id="NPCCharacters" path="tournament_templates"/>
+      <IncludedGameTypes>
+      </IncludedGameTypes>
+    </XmlNode>	 
+	
+	<XmlNode>                
+      <XmlName id="NPCCharacters" path="npccharacters"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode> 		
+
+	<XmlNode>                
+      <XmlName id="NPCCharacters" path="trooptrees"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>
+	
+<!--EquipmentRosters-->
+	
+	<XmlNode>                
+		<XmlName id="EquipmentRosters" path="sandbox_equipment_sets"/>
+		<IncludedGameTypes>
+			<GameType value = "Campaign"/>
+			<GameType value = "CustomGame"/>
+		</IncludedGameTypes>
+	</XmlNode> 	
+
+	<XmlNode>                
+		<XmlName id="EquipmentRosters" path="education_equipment_templates"/>
+		<IncludedGameTypes>
+			<GameType value = "Campaign"/>
+			<GameType value = "CustomGame"/>
+		</IncludedGameTypes>
+	</XmlNode>  
+
+	<XmlNode>                
+		<XmlName id="EquipmentRosters" path="sandbox_core_equipment_sets"/>
+		<IncludedGameTypes>
+			<GameType value = "Campaign"/>
+			<GameType value = "CustomGame"/>
+		</IncludedGameTypes>
+	</XmlNode>  
+
+	<XmlNode>                
+		<XmlName id="EquipmentRosters" path="lord_equipment_sets"/>
+		<IncludedGameTypes>
+			<GameType value = "Campaign"/>
+			<GameType value = "CustomGame"/>
+		</IncludedGameTypes>
+	</XmlNode>  		
+	
+<!--body properties-->
+
+    <XmlNode>
+      <XmlName id="BodyProperties" path="sandboxcore_bodyproperties"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>	
+	
+<!--party templates-->
+	
+	<XmlNode>
+      <XmlName id="partyTemplates" path="partyTemplates"/>
+      <IncludedGameTypes>
+        <GameType value = "Campaign"/>
+        <GameType value = "CustomGame"/>
+      </IncludedGameTypes>
+    </XmlNode>
+  
+<!--Items-->
+
+        <XmlNode>
+            <XmlName id="Items" path="items"/>
+        </XmlNode> 
+
+		<XmlNode>                
+			<XmlName id="CraftingPieces" path="ee_crafting_pieces" />
+		</XmlNode> 
+		
+		<XmlNode>                
+			<XmlName id="CraftingTemplates" path="CraftingTemplates" />
+		</XmlNode> 		
+		
+		<XmlNode>                
+			<XmlName id="WeaponDescriptions" path="WeaponDescriptions" />
+		</XmlNode> 		
+
+
+
+
+ 		
+
+  </Xmls>		
+ 
+  
+  
+</Module>

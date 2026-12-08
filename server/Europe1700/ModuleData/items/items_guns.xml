@@ -1,0 +1,460 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+
+<!--Civilian-->
+
+  <Item id="makeshift_musket" name="{=makeshift_musket.name}Makeshift Musket" body_name="bo_composite_crossbows" mesh="eoe_m_musket_2" weight="4" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" value="2000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, -0.0, -0.03" rotation="0, -1, 0" missile_speed="140" accuracy="80" thrust_damage="200" thrust_speed="85" speed_rating="85" weapon_length="146" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_flint_rifle" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" NotUsableWithOneHand="true" CantReloadOnHorseback="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="TwoHandedMace"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="150"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.02, 0.02, 0.60"				
+				item_usage="twohanded_block_swing_thrust"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+  <Item id="light_infantry_musket" name="{=light_infantry_musket.name}Light Infantry Musket" body_name="bo_composite_crossbows" mesh="eoe_flintlock_musket_2" weight="4" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" value="2000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, -0.0, -0.03" rotation="0, -1, 0" missile_speed="140" accuracy="85" thrust_damage="210" thrust_speed="85" speed_rating="83" weapon_length="146" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_flint_rifle" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" NotUsableWithOneHand="true" CantReloadOnHorseback="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="TwoHandedMace"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="150"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.02, 0.02, 0.60"				
+				item_usage="twohanded_block_swing_thrust"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>  
+  
+  <Item id="hunting_rifle" name="{=hunting_rifle.name}Hunting Rifle" body_name="bo_composite_crossbows" mesh="eoe_m_musket_3" weight="4" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" value="2000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, -0.0, -0.03" rotation="0, -1, 0" missile_speed="150" accuracy="90" thrust_damage="210" thrust_speed="85" speed_rating="83" weapon_length="146" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_flint_rifle" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" NotUsableWithOneHand="true" CantReloadOnHorseback="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="TwoHandedMace"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="150"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.02, 0.02, 0.60"				
+				item_usage="twohanded_block_swing_thrust"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>    
+  
+    <Item id="cla_musket_rifle_1_b" name="{=cla_musket_rifle_1_b.name}Jäger Rifle" body_name="bo_composite_crossbows" mesh="eoe_flintlock_musket_3" weight="2.2" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" AmmoOffset="0, 0, 0" value="3000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, -0.01, 0" rotation="0, -3, 0" missile_speed="145" accuracy="95" thrust_damage="230" thrust_speed="95" speed_rating="80" weapon_length="95" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_flint_rifle" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" NotUsableWithOneHand="true" CantReloadOnHorseback="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="TwoHandedMace"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="150"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.02, 0.02, 0.60"				
+				item_usage="twohanded_block_swing_thrust"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>  
+  
+<!--Military-->  
+  
+   <Item id="bs_jestle_musket" name="{=bs_jestle_musket.name}Matchlock Musket" body_name="bo_composite_crossbows" mesh="musket" weight="2.2" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" AmmoOffset="0, 0, 0" value="2000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, 0, 0" rotation="0, -1, 0" missile_speed="140" accuracy="80" thrust_damage="205" thrust_speed="95" speed_rating="75" weapon_length="95" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_musket" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" CantReloadOnHorseback="true" NotUsableWithOneHand="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="TwoHandedMace"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="150"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.02, 0.02, 0.60"				
+				item_usage="twohanded_block_swing_thrust"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+
+  <Item id="bs_jestle_arquebus" name="{=bs_jestle_arquebus.name}Carbine" body_name="bo_composite_crossbows" mesh="french_carbine" weight="2.2" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" AmmoOffset="0, 0, 0" value="1000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, 0, 0" rotation="0, -1, 0" missile_speed="135" accuracy="80" thrust_damage="205" thrust_speed="95" speed_rating="100" weapon_length="80" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_musket" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" CantReloadOnHorseback="true" NotUsableWithOneHand="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="TwoHandedMace"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="150"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.02, 0.02, 0.60"				
+				item_usage="twohanded_block_swing_thrust"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>    
+
+  <Item id="bs_flintlock_rifle_1" name="{=bs_flintlock_rifle_1.name}Flintlock Musket" body_name="bo_composite_crossbows" mesh="eoe_m_musket_bayonet_1" weight="4" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" value="2000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, -0.0, -0.03" rotation="0, -1, 0" missile_speed="140" accuracy="80" thrust_damage="210" thrust_speed="95" speed_rating="80" weapon_length="146" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_flint_rifle" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" NotUsableWithOneHand="true" CantReloadOnHorseback="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon weapon_class="TwoHandedPolearm"
+			        weapon_balance="100"
+			        thrust_speed="100"
+			        speed_rating="85"
+			        physics_material="metal_weapon"
+			        weapon_length="100"
+			        thrust_damage="120"
+			        thrust_damage_type="Pierce"
+			        item_usage="polearm_block_thrust">
+				<WeaponFlags MeleeWeapon="true"
+				             PenaltyWithShield="true"
+				             NotUsableWithOneHand="true"
+				             TwoHandIdleOnMount="true"
+				             WideGrip="true"/>
+			</Weapon>  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+
+  <Item id="bs_flintlock_rifle_2" name="{=bs_flintlock_rifle_2.name}Well Crafted Flintlock Musket" body_name="bo_composite_crossbows" mesh="eoe_m_musket_bayonet_1" weight="4" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" AmmoOffset="0, 0, 0" value="5000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, 0.01, -0.03" rotation="0, -1, 0" missile_speed="140" accuracy="85" thrust_damage="215" thrust_speed="95" speed_rating="80" weapon_length="159" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_flint_rifle" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" NotUsableWithOneHand="true" CantReloadOnHorseback="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon weapon_class="TwoHandedPolearm"
+			        weapon_balance="100"
+			        thrust_speed="100"
+			        speed_rating="85"
+			        physics_material="metal_weapon"
+			        weapon_length="100"
+			        thrust_damage="120"
+			        thrust_damage_type="Pierce"
+			        item_usage="polearm_block_thrust">
+				<WeaponFlags MeleeWeapon="true"
+				             PenaltyWithShield="true"
+				             NotUsableWithOneHand="true"
+				             TwoHandIdleOnMount="true"
+				             WideGrip="true"/>
+			</Weapon>  	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+  <Item id="bs_flintlock_rifle_3" name="{=bs_flintlock_rifle_3.name}Expert Crafted Flintlock Musket" body_name="bo_composite_crossbows" mesh="eoe_m_musket_bayonet_3" weight="4" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" AmmoOffset="0, 0, 0" value="15000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, 0, -0.03" rotation="0, -1, 0" missile_speed="140" accuracy="90" thrust_damage="220" thrust_speed="95" speed_rating="80" weapon_length="145" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_flint_rifle" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" NotUsableWithOneHand="true" CantReloadOnHorseback="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon weapon_class="TwoHandedPolearm"
+			        weapon_balance="100"
+			        thrust_speed="100"
+			        speed_rating="85"
+			        physics_material="metal_weapon"
+			        weapon_length="100"
+			        thrust_damage="120"
+			        thrust_damage_type="Pierce"
+			        item_usage="polearm_block_thrust">
+				<WeaponFlags MeleeWeapon="true"
+				             PenaltyWithShield="true"
+				             NotUsableWithOneHand="true"
+				             TwoHandIdleOnMount="true"
+				             WideGrip="true"/>
+			</Weapon>  	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+<!--Eastern-->
+  
+    <Item id="cla_musket_rifle_1_c" name="{=cla_musket_rifle_1_c.name}Jezail Rifle" body_name="bo_composite_crossbows" mesh="ornate_musket" weight="4" appearance="1" difficulty="20" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" value="3000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, -0.01, 0" rotation="0, -3, 0" missile_speed="150" accuracy="100" thrust_damage="240" thrust_speed="95" speed_rating="90" weapon_length="150" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_flint_rifle" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" NotUsableWithOneHand="true" CantReloadOnHorseback="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="TwoHandedMace"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="150"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.02, 0.02, 1.0"				
+				item_usage="twohanded_block_swing_thrust"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+    <Item id="bs_musket_blunderbuss_brown" name="{=bs_musket_blunderbuss_brown.name}Blunderbuss" body_name="bo_composite_crossbows" mesh="blunderbuss" weight="2.2" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" AmmoOffset="0, 0, 0" value="5000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, -0.02, 0" rotation="0, -1, 0" missile_speed="80" accuracy="40" thrust_damage="250" thrust_speed="95" speed_rating="90" weapon_length="95" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_musket" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" NotUsableWithOneHand="true" TwoHandIdleOnMount="true" BonusAgainstShield="true" UseHandAsThrowBase="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="TwoHandedMace"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="150"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.02, 0.02, 0.40"				
+				item_usage="twohanded_block_swing_thrust"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon> 
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+  <!--Pistols-->
+ 
+  <Item id="anne_pistol" name="{=anne_pistol.name}Queen Anne Pistol" body_name="bo_composite_crossbows" mesh="anne_pistol" weight="2.2" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_pistol:cla_pistol2" holster_mesh="eoe_gun_holder" holster_mesh_with_weapon="anne_pistol_holster" AmmoOffset="0, 0, 0" value="1000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0.00, 0, 0.00" rotation="35, -6, -91" missile_speed="100" accuracy="50" thrust_damage="180" thrust_speed="95" speed_rating="100" weapon_length="43" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_pistol" physics_material="wood_weapon" center_of_mass="0,0,0">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="OneHandedAxe"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="70"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.01, 0.02, 0.30"				
+				item_usage="onehanded_block_shield_swing"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>  
+ 
+  <Item id="matchlock_pistol" name="{=matchlock_pistol.name}Matchlock Pistol" body_name="bo_composite_crossbows" mesh="eoe_matchlock_pistol_1a" weight="2.2" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_pistol:cla_pistol2" holster_mesh="eoe_gun_holder" holster_mesh_with_weapon="eoe_matchlock_pistol_holster" AmmoOffset="0, 0, 0" value="1000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0.00, 0, 0.00" rotation="35, -6, -91" missile_speed="120" accuracy="50" thrust_damage="180" thrust_speed="95" speed_rating="100" weapon_length="43" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_pistol" physics_material="wood_weapon" center_of_mass="0,0,0">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="OneHandedAxe"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="70"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.01, 0.02, 0.30"				
+				item_usage="onehanded_block_shield_swing"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>  
+
+  <Item id="bs_musket_pistol_1" name="{=bs_musket_pistol_1.name}Flintlock Pistol" body_name="bo_composite_crossbows" mesh="eoe_flintlock_pistol_1a" weight="2.2" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_pistol:cla_pistol2" holster_mesh="eoe_gun_holder" holster_mesh_with_weapon="eoe_flintlock_pistol_1a_holster" AmmoOffset="0, 0, 0" value="1000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0.00, 0, 0.00" rotation="35, -6, -91" missile_speed="120" accuracy="60" thrust_damage="180" thrust_speed="95" speed_rating="100" weapon_length="43" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_pistol" physics_material="wood_weapon" center_of_mass="0,0,0">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="OneHandedAxe"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="70"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.01, 0.02, 0.30"				
+				item_usage="onehanded_block_shield_swing"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>	  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+  <Item id="bs_musket_pistol_2" name="{=bs_musket_pistol_2.name}Well-Crafted Flintlock Pistol" body_name="bo_composite_crossbows" mesh="new_flintlock_pistol" weight="2.2" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_pistol:cla_pistol2" holster_mesh="eoe_gun_holder" holster_mesh_with_weapon="new_flintlock_pistol_holster" AmmoOffset="0, 0, 0" value="3000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="-0.01, 0, 0" rotation="35, -6, -91" missile_speed="130" accuracy="80" thrust_damage="185" thrust_speed="95" speed_rating="100" weapon_length="44" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_pistol" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="OneHandedAxe"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="70"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.01, 0.02, 0.30"				
+				item_usage="onehanded_block_shield_swing"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>		  
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+  <Item id="bs_musket_pistol_3_clean" name="{=bs_musket_pistol_3_clean.name}Expert Flintlock Pistol" body_name="bo_composite_crossbows" mesh="new_flintlock_pistol" weight="2.2" appearance="1" difficulty="0" Type="Crossbow" item_holsters="cla_pistol:cla_pistol2" holster_mesh="eoe_gun_holder" holster_mesh_with_weapon="new_flintlock_pistol_holster" AmmoOffset="0, 0, 0" value="15000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0.01, 0, 0.02" rotation="35, -6, -91" missile_speed="135" accuracy="90" thrust_damage="190" thrust_speed="95" speed_rating="100" weapon_length="45" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_pistol" physics_material="wood_weapon" center_of_mass="0,0,-0.1">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" BonusAgainstShield="true" CanBeUsedWhileCrouched="true" />
+      </Weapon>
+			<Weapon
+				weapon_class="OneHandedAxe"
+				weapon_balance="100"
+				thrust_speed="78"
+				speed_rating="97"
+				missile_speed="0"
+				weapon_length="65"
+			        swing_damage="70"
+			        swing_damage_type="Blunt"
+				rotation="180.0,0.0,90.0"
+				position="-0.01, 0.02, 0.30"				
+				item_usage="onehanded_block_shield_swing"
+				physics_material="metal_weapon">
+				<WeaponFlags
+					MeleeWeapon="true" />
+			</Weapon>				
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+  <!--Artillery-->
+  
+  <Item id="bs_throwing_bomb" name="{=bs_throwing_bomb.name}Grenades" body_name="bo_projectile_rock" holster_body_name="bo_axe_short" holster_mesh="stone_holster" holster_mesh_with_weapon="stone_holster" mesh="bomb" weight="1.0" appearance="1" Type="Thrown" item_holsters="throwing_stone:throwing_stone_2" value="1500" is_merchandise="true">
+    <ItemComponent>
+      <Weapon weapon_class="Stone" ammo_class="Stone" position="0.02, -.04, 0.01" stack_amount="8" physics_material="burning_jar_small" accuracy="50" thrust_speed="60" speed_rating="70" missile_speed="30" weapon_length="95" thrust_damage="200" thrust_damage_type="Pierce" item_usage="cla_bomb" trail_particle_name="psys_game_missile_flame" rotation_speed="0, -3.0, 0">
+        <WeaponFlags RangedWeapon="true" Consumable="true" AutoReload="true" LeavesTrail="true" Burning="true" AffectsAreaBig="true" UseHandAsThrowBase="true" AmmoBreaksOnBounceBack="true" CanPenetrateShield="true" MissileWithPhysics="true" CanKnockDown="true"/>
+      </Weapon>
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+    <Item id="bs_musket_cannon_brass" name="{=bs_musket_cannon_brass.name}Abus Gun" body_name="bo_composite_crossbows" mesh="abus" weight="8" appearance="1" difficulty="80" Type="Crossbow" item_holsters="cla_firearms:cla_firearms2" AmmoOffset="0.0, 0.02131, 0.24650" value="10000" is_merchandise="true">
+    <ItemComponent>
+	    <Weapon weapon_class="Crossbow" ammo_class="Bolt" position="0, -0.02, 0" rotation="0, 0, 0" missile_speed="70" accuracy="70" thrust_damage="270" thrust_speed="10" speed_rating="30" weapon_length="95" ammo_limit="1" thrust_damage_type="Pierce" item_usage="cla_cannon" physics_material="wood_weapon" center_of_mass="0,0,0.4">
+        <WeaponFlags RangedWeapon="true" HasString="true" UseHandAsThrowBase="true" CantReloadOnHorseback="false" NotUsableWithOneHand="true" TwoHandIdleOnMount="true" BonusAgainstShield="true"/>
+      </Weapon>
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+
+  <!--Ammo-->
+  
+    <Item id="bs_musket_ammo" name="{=bs_musket_ammo.name}Powder and Shot" body_name="bo_capsule_arrow" holster_body_name="bo_axe_short" flying_mesh="lyon_bullet" mesh="cla_invisible_holster" holster_mesh="stone_holster" holster_mesh_with_weapon="stone_holster" weight="0.01" appearance="1.0" Type="Bolts" item_holsters="throwing_stone:throwing_stone_2" value="100" is_merchandise="true">
+    <ItemComponent>
+      <Weapon weapon_class="Bolt" stack_amount="25" thrust_speed="0" speed_rating="0" missile_speed="10" thrust_damage="1" thrust_damage_type="Pierce" weapon_length="37" item_usage="" rotation="180, 0, 0" physics_material="missile" sticking_position="0,-0.37,0" sticking_rotation="90,0,0" trail_particle_name="musket_effect" passby_sound_code="event:/mission/combat/missile/passby" center_of_mass="0,0,0">
+        <WeaponFlags Consumable="true"  AmmoBreaksOnBounceBack="true" UseHandAsThrowBase="true" LeavesTrail="true" BonusAgainstShield="true"/>
+      </Weapon>
+    </ItemComponent>
+    <Flags Civilian="true"/>
+  </Item>
+  
+
+  
+     <Item id="bs_blunderbuss_ammo" name="{=bs_blunderbuss_ammo.name}Blunderbuss Ammo" body_name="bo_capsule_arrow" holster_body_name="bo_axe_short" mesh="cla_invisible_holster" flying_mesh="lyon_bullet" holster_mesh="stone_holster" weight="0.01" appearance="0.0" Type="Bolts" item_holsters="throwing_stone:throwing_stone_2" value="5000" is_merchandise="true">
+    <ItemComponent>
+      <Weapon weapon_class="Bolt" stack_amount="10" thrust_speed="0" speed_rating="0" missile_speed="20" thrust_damage="1" thrust_damage_type="Pierce" weapon_length="45" item_usage="" rotation="180, 0, 0" physics_material="missile" sticking_position="0,-0.37,0" sticking_rotation="90,0,0" trail_particle_name="musket_effect" passby_sound_code="event:/mission/combat/missile/passby" center_of_mass="0,0,-0.1">
+        <WeaponFlags Consumable="true" Burning="false" MultiplePenetration="true" UseHandAsThrowBase="true" AmmoSticksWhenShot="false" AmmoBreaksOnBounceBack="true" CanPenetrateShield="true" LeavesTrail="false" AffectsAreaBig="true" CanKnockDown="false" BonusAgainstShield="true"/>
+      </Weapon>
+    </ItemComponent>
+    <Flags/>
+  </Item>
+  
+  <Item id="bs_cannon_ammo" name="{=bs_cannon_ammo.name}Abus Gun Ammo" body_name="bo_capsule_arrow" holster_body_name="bo_axe_short" mesh="cla_invisible_holster" flying_mesh="cla_cannon_ball_1" holster_mesh="stone_holster" weight="0.01" appearance="0.0" Type="Bolts" item_holsters="cla_firearms:cla_firearms2" value="10000" is_merchandise="true">
+    <ItemComponent>
+      <Weapon weapon_class="Bolt" stack_amount="3" thrust_speed="0" speed_rating="0" missile_speed="30" thrust_damage="5" thrust_damage_type="Pierce" weapon_length="45" item_usage="" rotation="180, 0, 0" physics_material="burning_ballista" sticking_position="0,-0.37,0" sticking_rotation="90,0,0" trail_particle_name="psys_game_missile_flame" passby_sound_code="event:/mission/combat/missile/passby" center_of_mass="0,0,-0.1">
+        <WeaponFlags Consumable="true" Burning="true" UseHandAsThrowBase="true" AmmoSticksWhenShot="true" AmmoBreaksOnBounceBack="true" CanPenetrateShield="true" LeavesTrail="true" AffectsAreaBig="true" CanKnockDown="true" BonusAgainstShield="true"/>
+      </Weapon>
+    </ItemComponent>
+    <Flags/>
+  </Item>
+  
+</Items>

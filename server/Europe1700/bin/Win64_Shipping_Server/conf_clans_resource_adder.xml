@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<params>
+    <param
+
+    leverage_of_influence_add_for_clan="100"
+    amount_of_added_influence_for_clan="100"
+    leverage_of_gold_add_for_clan_member="10000"
+    amount_of_added_gold_for_clan_member="10000"
+
+    />
+</params>

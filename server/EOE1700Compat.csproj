@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build: dotnet build -c Release -p:CoopDir="C:\...\workshop\content\261550\3770450698" -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>DedicatedServer.EOE1700Compat</AssemblyName>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <Optimize>true</Optimize>
+    <CoopDir Condition="'$(CoopDir)' == ''">C:\Program Files (x86)\Steam\steamapps\workshop\content\261550\3770450698</CoopDir>
+    <ServerBin>$(CoopDir)\DedicatedServer\engine\bin\Win64_Shipping_Server</ServerBin>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="src\SubModule.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="$(ServerBin)\TaleWorlds.MountAndBlade.dll" Private="false" />
+    <Reference Include="$(ServerBin)\TaleWorlds.CampaignSystem.dll" Private="false" />
+    <Reference Include="$(ServerBin)\TaleWorlds.Engine.dll" Private="false" />
+    <Reference Include="$(ServerBin)\TaleWorlds.Library.dll" Private="false" />
+    <Reference Include="$(ServerBin)\TaleWorlds.Core.dll" Private="false" />
+    <Reference Include="$(ServerBin)\TaleWorlds.ModuleManager.dll" Private="false" />
+    <Reference Include="$(ServerBin)\TaleWorlds.ObjectSystem.dll" Private="false" />
+    <Reference Include="$(ServerBin)\TaleWorlds.DotNet.dll" Private="false" />
+    <Reference Include="$(CoopDir)\DedicatedServer\engine\Modules\Coop\bin\Win64_Shipping_Server\SandBox.dll" Private="false" />
+  </ItemGroup>
+</Project>
