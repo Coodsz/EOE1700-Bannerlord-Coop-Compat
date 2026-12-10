@@ -11,7 +11,7 @@
 //
 // Fix: after Co-op's own OnMissionTick, for NON-siege battles set the gate exactly the way Co-op does it for
 // sieges: IsLocalAuthority = Session.IsLocalHost, IsAuthorityKnown = (battle host is known).
-// Siege battles are not touched. The machine-state replicator only runs in sieges, so nothing else changes.
+// Siege and naval battles are not touched. The machine-state replicator only runs in sieges, so nothing else changes.
 //
 // The id starts with "DedicatedServer." on purpose: Co-op's ModuleValidator skips such modules,
 // so the server does not need to know about this client module.
@@ -2040,7 +2040,8 @@ namespace DedicatedServer.EOE1700CoopClient
             try
             {
                 Mission mission = Mission.Current;
-                if (mission == null || mission.IsSiegeBattle) return;
+                // Co-op sets the gate itself in sieges, and in naval battles (0.1.8) where it claims the ship weapons
+                if (mission == null || mission.IsSiegeBattle || mission.IsNavalBattle || mission.IsNavalRaidBattle) return;
                 object session = _pSession.GetValue(__instance, null);
                 if (session == null) return;
                 if (_pHasInstance == null)

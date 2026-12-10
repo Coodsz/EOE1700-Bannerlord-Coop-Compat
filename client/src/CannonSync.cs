@@ -541,6 +541,13 @@ namespace DedicatedServer.EOE1700CoopClient
                 }
                 _isField = !m.IsSiegeBattle;
                 _sOwnIds.Clear(); _sMirrorIds.Clear(); _cacheLogs = 0; _clashLogs = 0;
+                if (m.IsNavalBattle || m.IsNavalRaidBattle)
+                {
+                    // Co-op 0.1.8 claims the ship weapons in naval battles itself; our field claims would wipe them
+                    _gaveUp = true;
+                    Log("naval battle: cannon sync off (Co-op handles ship weapons)");
+                    return false;
+                }
                 if (!_isField) Log(SiegeSyncOn ? "siege battle: cannon sync on (Co-op's own siege engines untouched)"
                                                : "siege battle: siege patches missing, cannon sync off");
                 _network = _fNetwork.GetValue(_controller) as IBattleNetwork;
