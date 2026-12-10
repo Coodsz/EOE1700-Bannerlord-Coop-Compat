@@ -9,7 +9,7 @@
 //    treated like a remote copy: UpdateState never runs (no fire/reload animations), Shoot() is cancelled.
 //  * Empires of Europe 1700 field cannons (BattleArtilleryReworked.Ballista69 : Ballista) are hit by this.
 //
-// Fix: after Co-op's own OnMissionTick, for NON-siege battles set the gate exactly the way Co-op does it for
+// Fix: after Co-op's own OnMissionTick, for field battles (not siege, not naval) set the gate exactly the way Co-op does it for
 // sieges: IsLocalAuthority = Session.IsLocalHost, IsAuthorityKnown = (battle host is known).
 // Siege and naval battles are not touched. The machine-state replicator only runs in sieges, so nothing else changes.
 //
