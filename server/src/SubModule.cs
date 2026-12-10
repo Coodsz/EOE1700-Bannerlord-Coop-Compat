@@ -11,6 +11,8 @@
 //     Scene.GetTerrainData. We re-read them the client way after the server's Load.
 //  3. A.G picks the FIRST active module with ModuleData/DistanceCaches/settlements_distance_cache_Default.bin;
 //     the client (SandBox.View SettlementPositionScript) picks the LAST one. We make the server pick the last.
+//  Coop 0.1.8 moved the map scene class (A.G is something else there), so it is found by its base type, and 0.1.8's
+//  own distance cache loader is kept because it loads one cache per navigation type.
 //
 // The name starts with "DedicatedServer." on purpose: Coop's ModuleValidator skips such modules, so
 // players do not need this module installed.
@@ -140,11 +142,12 @@ namespace DedicatedServer.EOE1700Compat
             Log("loaded (v0.5.6)");
             try
             {
-                Type g = FindType("A.G", "DedicatedServer.Core");
-                if (g == null) { Log("ERROR: server map scene class A.G not found - Coop server build changed? Nothing patched."); return; }
+                Type g = FindMapSceneType(out bool isCoop017);
+                if (g == null) Log("ERROR: server map scene class not found - Coop server build changed? Map load and battle scene patches off.");
+                else Log("server map scene class: " + g.FullName + (isCoop017 ? " (Coop 0.1.7 layout)" : " (found by base type)"));
 
-                MethodInfo load = g.GetMethod("Load", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
-                MethodInfo cache = g.GetMethod("a", BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
+                MethodInfo load = g?.GetMethod("Load", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
+                MethodInfo cache = g?.GetMethod("a", BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
                 MethodInfo read = typeof(Scene).GetMethod("Read", new[] { typeof(string), typeof(SceneInitializationData).MakeByRefType(), typeof(string) });
 
                 Type mapScene = typeof(SandBox.MapScene);
@@ -157,19 +160,24 @@ namespace DedicatedServer.EOE1700Compat
 
                 Log($"targets: A.G.Load={(load != null)} A.G.a={(cache != null)} Scene.Read={(read != null)} " +
                     $"fields={_fScene != null},{_fMin != null},{_fMax != null},{_fMaxHeight != null},{_fTerrainSize != null}");
+                var h = new HarmonyProxy("eoe1700.coop.dedicatedserver.compat");
                 if (load == null || cache == null || read == null || _fScene == null || _fMin == null || _fMax == null || _fMaxHeight == null || _fTerrainSize == null)
                 {
-                    Log("ERROR: a patch target is missing - nothing patched.");
-                    return;
+                    // only the map load needs these; the patches below still apply
+                    Log("ERROR: a map load patch target is missing - the server's own map load runs.");
                 }
-
-                var h = new HarmonyProxy("eoe1700.coop.dedicatedserver.compat");
-                // Scene.Read is a one-line method that the JIT inlines into A.G.Load, so a patch on Scene.Read never
-                // fires (v0.2.2 log: Main_map navmesh CRC stayed the vanilla 1465536726). A.G.Load is therefore
-                // replaced as a whole by LoadReplacement, which follows the server's own steps in the same order.
-                _distanceCacheMethod = cache;
-                h.Patch(load, prefix: M(nameof(LoadReplacement)));
-                h.Patch(cache, prefix: M(nameof(DistanceCachePrefix)));
+                else
+                {
+                    // Scene.Read is a one-line method that the JIT inlines into A.G.Load, so a patch on Scene.Read never
+                    // fires (v0.2.2 log: Main_map navmesh CRC stayed the vanilla 1465536726). A.G.Load is therefore
+                    // replaced as a whole by LoadReplacement, which follows the server's own steps in the same order.
+                    _distanceCacheMethod = cache;
+                    h.Patch(load, prefix: M(nameof(LoadReplacement)));
+                    // Coop 0.1.8 loads a distance cache for every navigation type (naval too) from the active modules,
+                    // so DistanceCachePrefix (Default only) would drop the others there.
+                    if (isCoop017) h.Patch(cache, prefix: M(nameof(DistanceCachePrefix)));
+                    else Log("distance caches: the server's own loader runs (one cache per navigation type)");
+                }
 
                 // 4. UI-only startup hooks of Europe1700 / EOEPatches. On the server they must not run:
                 //    Europe1700.SubModule only shows "Welcome Emperor!", EOEPatches.SubModule shows its status text
@@ -190,7 +198,7 @@ namespace DedicatedServer.EOE1700Compat
                 else Log("WARNING: MobileParty.ComputePath not found - path diagnostics off");
                 // 8. Battle scene selection: A.G returns an empty map patch, so every field battle gets a random scene.
                 // Both the explicit IMapScene.GetMapPatchAtPosition (interface call, never inlined) and the inner A() it calls.
-                var patchMethods = g.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+                var patchMethods = (g?.GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly) ?? new MethodInfo[0])
                     .Where(mi => mi.ReturnType == typeof(TaleWorlds.CampaignSystem.Map.MapPatchData) && mi.GetParameters().Length == 1
                                  && mi.GetParameters()[0].ParameterType == typeof(CampaignVec2).MakeByRefType()).ToList();
                 foreach (MethodInfo pm in patchMethods) { h.Patch(pm, prefix: M(nameof(MapPatchPrefix))); Log("map patch lookup patched (" + pm.Name + ")"); }
@@ -214,6 +222,26 @@ namespace DedicatedServer.EOE1700Compat
         }
 
         private static MethodInfo M(string name) => typeof(SubModule).GetMethod(name, BindingFlags.Static | BindingFlags.NonPublic);
+
+        // Coop 0.1.7 names the server map scene A.G. In 0.1.8 A.G is another class and the map scene is nested
+        // (A.G+g), so fall back to the one class in DedicatedServer.Core that derives from SandBox.MapScene.
+        private static Type FindMapSceneType(out bool isCoop017)
+        {
+            isCoop017 = false;
+            Type named = FindType("A.G", "DedicatedServer.Core");
+            if (named != null && typeof(SandBox.MapScene).IsAssignableFrom(named)) { isCoop017 = true; return named; }
+            foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
+            {
+                if (a.GetName().Name != "DedicatedServer.Core") continue;
+                Type[] types;
+                try { types = a.GetTypes(); }
+                catch (ReflectionTypeLoadException e) { types = e.Types; }
+                var found = types.Where(t => t != null && !t.IsAbstract && typeof(SandBox.MapScene).IsAssignableFrom(t)).ToList();
+                if (found.Count == 1) return found[0];
+                if (found.Count > 1) Log("WARNING: more than one server map scene class: " + string.Join(", ", found.Select(t => t.FullName)));
+            }
+            return null;
+        }
 
         private static Type FindType(string fullName, string assemblyName)
         {
