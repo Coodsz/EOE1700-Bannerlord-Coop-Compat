@@ -142,9 +142,9 @@ namespace DedicatedServer.EOE1700Compat
             Log("loaded (v0.5.6)");
             try
             {
-                Type g = FindMapSceneType(out bool isCoop017);
+                Type g = FindMapSceneType(out bool useCacheOverride);
                 if (g == null) Log("ERROR: server map scene class not found - Coop server build changed? Map load and battle scene patches off.");
-                else Log("server map scene class: " + g.FullName + (isCoop017 ? " (Coop 0.1.7 layout)" : " (found by base type)"));
+                else Log("server map scene class: " + g.FullName + (useCacheOverride ? " (Coop 0.1.7 layout)" : " (found by base type)"));
 
                 MethodInfo load = g?.GetMethod("Load", BindingFlags.Instance | BindingFlags.Public, null, Type.EmptyTypes, null);
                 MethodInfo cache = g?.GetMethod("a", BindingFlags.Static | BindingFlags.NonPublic, null, Type.EmptyTypes, null);
@@ -175,7 +175,7 @@ namespace DedicatedServer.EOE1700Compat
                     h.Patch(load, prefix: M(nameof(LoadReplacement)));
                     // Coop 0.1.8 loads a distance cache for every navigation type (naval too) from the active modules,
                     // so DistanceCachePrefix (Default only) would drop the others there.
-                    if (isCoop017) h.Patch(cache, prefix: M(nameof(DistanceCachePrefix)));
+                    if (useCacheOverride) h.Patch(cache, prefix: M(nameof(DistanceCachePrefix)));
                     else Log("distance caches: the server's own loader runs (one cache per navigation type)");
                 }
 
@@ -223,20 +223,26 @@ namespace DedicatedServer.EOE1700Compat
 
         private static MethodInfo M(string name) => typeof(SubModule).GetMethod(name, BindingFlags.Static | BindingFlags.NonPublic);
 
-        // Coop 0.1.7 names the server map scene A.G. In 0.1.8 A.G is another class and the map scene is nested
-        // (A.G+g), so fall back to the one class in DedicatedServer.Core that derives from SandBox.MapScene.
-        private static Type FindMapSceneType(out bool isCoop017)
+        // Coop 0.1.7 names the server map scene A.G. In 0.1.8 A.G is another class and the map scene is A.g,
+        // so fall back to the one class in DedicatedServer.Core that derives from SandBox.MapScene and declares Load().
+        private static Type FindMapSceneType(out bool useCacheOverride)
         {
-            isCoop017 = false;
+            useCacheOverride = false;
             Type named = FindType("A.G", "DedicatedServer.Core");
-            if (named != null && typeof(SandBox.MapScene).IsAssignableFrom(named)) { isCoop017 = true; return named; }
+            if (named != null && typeof(SandBox.MapScene).IsAssignableFrom(named)) { useCacheOverride = true; return named; }
             foreach (Assembly a in AppDomain.CurrentDomain.GetAssemblies())
             {
                 if (a.GetName().Name != "DedicatedServer.Core") continue;
                 Type[] types;
                 try { types = a.GetTypes(); }
-                catch (ReflectionTypeLoadException e) { types = e.Types; }
-                var found = types.Where(t => t != null && !t.IsAbstract && typeof(SandBox.MapScene).IsAssignableFrom(t)).ToList();
+                catch (ReflectionTypeLoadException e)
+                {
+                    // a partial list could make a wrong class look like the only one
+                    Log("WARNING: could not read every class in DedicatedServer.Core (" + e.LoaderExceptions.Length + " errors) - map scene class not guessed");
+                    return null;
+                }
+                var found = types.Where(t => !t.IsAbstract && typeof(SandBox.MapScene).IsAssignableFrom(t)
+                    && t.GetMethod("Load", BindingFlags.Instance | BindingFlags.Public | BindingFlags.DeclaredOnly, null, Type.EmptyTypes, null) != null).ToList();
                 if (found.Count == 1) return found[0];
                 if (found.Count > 1) Log("WARNING: more than one server map scene class: " + string.Join(", ", found.Select(t => t.FullName)));
             }
