@@ -158,7 +158,7 @@ namespace DedicatedServer.EOE1700Compat
                 _fMaxHeight = mapScene.GetField("_maximumHeightCache", inst);
                 _fTerrainSize = mapScene.GetField("_terrainSize", inst);
 
-                Log($"targets: A.G.Load={(load != null)} A.G.a={(cache != null)} Scene.Read={(read != null)} " +
+                Log($"targets: Load={(load != null)} a={(cache != null)} Scene.Read={(read != null)} " +
                     $"fields={_fScene != null},{_fMin != null},{_fMax != null},{_fMaxHeight != null},{_fTerrainSize != null}");
                 var h = new HarmonyProxy("eoe1700.coop.dedicatedserver.compat");
                 if (load == null || cache == null || read == null || _fScene == null || _fMin == null || _fMax == null || _fMaxHeight == null || _fTerrainSize == null)
@@ -238,7 +238,7 @@ namespace DedicatedServer.EOE1700Compat
                 catch (ReflectionTypeLoadException e)
                 {
                     // a partial list could make a wrong class look like the only one
-                    Log("WARNING: could not read every class in DedicatedServer.Core (" + e.LoaderExceptions.Length + " errors) - map scene class not guessed");
+                    Log("WARNING: could not read every class in DedicatedServer.Core (" + e.LoaderExceptions.Length + " errors, first: " + e.LoaderExceptions.FirstOrDefault(x => x != null)?.Message + ") - map scene class not guessed");
                     return null;
                 }
                 var found = types.Where(t => !t.IsAbstract && typeof(SandBox.MapScene).IsAssignableFrom(t)
@@ -324,7 +324,7 @@ namespace DedicatedServer.EOE1700Compat
             SetBoundsFromFile(__instance);
             LoadBattleTerrainIndexMap(__instance);
 
-            _distanceCacheMethod.Invoke(null, null);   // A.G.a(), itself replaced by DistanceCachePrefix
+            _distanceCacheMethod.Invoke(null, null);   // the server's a(); on Coop 0.1.7 replaced by DistanceCachePrefix
 
             Campaign.Current.DefaultWeatherNodeDimension = 32;
             Campaign.Current.Models.MapWeatherModel.InitializeCaches();
